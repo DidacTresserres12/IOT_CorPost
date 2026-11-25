@@ -7,12 +7,21 @@ from typing import Optional
 # PUT /users/me
 class UserUpdateInput(BaseModel):
     """Schema for updating user profile. All fields optional."""
-
+    username: str
+    password: str
+    consent: bool
+    premium: bool
 
 
 # --- OUTPUT SCHEMAS (Response Bodies) ---
+   
 
-# GET /users/me
-# PUT /users/me
-class UserDataResponse(BaseModel):
-    """Schema for public/safe user data response."""
+#GET /me
+class UserGetResponse(BaseModel):
+    userid: str
+    username: str
+    email: str
+    premium: bool
+    consent: bool
+    device_id: str
+
